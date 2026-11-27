@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classic Dry Gin Martini — Neighborhood Bar Edition</title>
+  <meta name="description" content="A crisp, silky Classic Dry Gin Martini built with 5:1 London Dry Gin to Dry Vermouth, orange bitters, and expressed lemon oils. Formatted for Google HomeView / Smart Display guided cooking mode." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono for technical/measurement clarity -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            charcoal: {
+              950: '#0c0d10',
+              900: '#13151a',
+              850: '#191c23',
+              800: '#21252e',
+              700: '#2e3440',
+            },
+            amberwarm: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!--
+    SCHEMA.ORG STRUCTURED DATA (JSON-LD)
+    Critical for Google Home / Nest Hub ("HomeView") & Smart Display "Send to Smart Display" / "Start Cooking" handoff.
+    Requirements satisfied:
+    - @context: https://schema.org
+    - @type: Recipe
+    - name, description, image (public HTTPS URL array), author
+    - prepTime & totalTime in ISO 8601 duration format (PT3M)
+    - recipeYield (string + numeric support)
+    - recipeCategory & recipeCuisine
+    - recipeIngredient: Clean flat array of strings
+    - recipeInstructions: Array of HowToStep objects with explicit 'name' and 'text'
+    - suitableForDiet: GlutenFreeDiet
+  -->
+  <script type="application/ld+json" id="recipe-schema">
+  {
+    "@context": "https://schema.org/",
+    "@type": "Recipe",
+    "name": "Classic Dry Gin Martini",
+    "image": [
+      "https://images.unsplash.com/photo-1575023782549-62ca0d244b39?auto=format&fit=crop&w=1200&q=80"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "Chef Kitchen Skill"
+    },
+    "datePublished": "2026-11-27",
+    "description": "An elevated, Brooklyn-style 5:1 Classic Dry Gin Martini stirred to crystal clarity and silky dilution, finished with orange bitters and expressed lemon peel oils. Strictly gluten-free, dairy-free, and coconut-free.",
+    "prepTime": "PT3M",
+    "cookTime": "PT0M",
+    "totalTime": "PT3M",
+    "keywords": "Classic Dry Gin Martini, Stirred Cocktail, Gin Martini, HomeView Recipe, Gluten-Free Cocktail",
+    "recipeYield": "1 cocktail",
+    "recipeCategory": "Cocktail",
+    "recipeCuisine": "American",
+    "suitableForDiet": [
+      "https://schema.org/GlutenFreeDiet"
+    ],
+    "nutrition": {
+      "@type": "NutritionInformation",
+      "calories": "185 calories",
+      "carbohydrateContent": "0.5 g",
+      "proteinContent": "0 g",
+      "fatContent": "0 g",
+      "sugarContent": "0.2 g"
+    },
+    "recipeIngredient": [
+      "2.5 oz London Dry Gin (chilled or room temp)",
+      "0.5 oz Dry French Vermouth (freshly opened, kept refrigerated)",
+      "1 dash Orange Bitters",
+      "1 wide strip fresh Lemon Peel (or 1 Castelvetrano green olive, pitted)",
+      "1.5 cups large, dense cracked ice cubes (for stirring)"
+    ],
+    "recipeInstructions": [
+      {
+        "@type": "HowToStep",
+        "name": "Chill the Glassware",
+        "text": "Place a 5.5 oz Nick & Nora glass or small coupe in the freezer for at least 10 minutes prior to mixing, or fill it with ice water while you prepare the drink."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Combine Spirits in Mixing Glass",
+        "text": "Add 1 dash of orange bitters, 0.5 oz dry vermouth, and 2.5 oz London Dry gin into a heavy-bottomed mixing glass."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Add Ice and Stir Smoothly",
+        "text": "Fill the mixing glass two-thirds full with large, dense ice cubes. Using a barspoon with the back pressed against the inner glass wall, stir smoothly and continuously for 25 to 30 seconds until the exterior is frosty and dilution reaches roughly 20 percent."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Strain into Chilled Glass",
+        "text": "Discard any ice water from your serving glass. Place a Julep or Hawthorne strainer over the mixing glass and pour smoothly into the chilled Nick & Nora glass."
+      },
+      {
+        "@type": "HowToStep",
+        "name": "Express Oils and Garnish",
+        "text": "Hold a fresh strip of lemon peel skin-side down over the cocktail and pinch firmly to express aromatic citrus oils across the surface. Wipe the rim lightly with the peel, twist, and drop it in—or garnish with a single Castelvetrano olive on a pick."
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* Custom subtle scrollbar & kitchen readability enhancements */
+    body {
+      background-color: #0c0d10;
+      color: #f4f4f6;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass-card {
+      background: linear-gradient(145deg, #16181f 0%, #111318 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ingredient-checked {
+      text-decoration: line-through;
+      opacity: 0.45;
+    }
+    /* Custom scrollbar for code/JSON drawer */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #13151a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e3440;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #434c5e;
+    }
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased selection:bg-amberwarm-500/30 selection:text-amberwarm-400">
+
+  <!-- Toast Notification Banner (No alert() ever used) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform translate-y-3">
+    <div class="bg-charcoal-800 border border-amberwarm-500/40 text-stone-100 px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-amberwarm-400 animate-pulse"></span>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- Top Utility / Smart Display Status Bar -->
+  <header class="border-b border-white/10 bg-charcoal-950/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amberwarm-500/15 border border-amberwarm-500/30 text-amberwarm-400">
+          <!-- Minimalist Coupe Glass SVG -->
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 22h8" />
+            <path d="M12 11v11" />
+            <path d="m19 3-7 8-7-8Z" />
+          </svg>
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-mono uppercase tracking-wider text-amberwarm-400 font-semibold">/chef • HomeView Ready</span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              JSON-LD Valid
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons: Diagnostics, Copy HTML, Download HTML -->
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          onclick="openDiagnostics()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal-800 hover:bg-charcoal-700 text-stone-200 border border-white/10 transition flex items-center gap-2 cursor-pointer"
+          title="Inspect Schema.org JSON-LD & Smart Display Handoff Requirements">
+          <svg class="w-4 h-4 text-amberwarm-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 18l6-6-6-6M8 6l-6 6 6 6" />
+          </svg>
+          <span>HomeView Diagnostics</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="copyFullHtml()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal-800 hover:bg-charcoal-700 text-stone-200 border border-white/10 transition hidden md:flex items-center gap-1.5 cursor-pointer"
+          title="Copy standalone HTML source code">
+          <svg class="w-4 h-4 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span>Copy HTML</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="downloadHtmlFile()"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-charcoal-800 hover:bg-charcoal-700 text-stone-200 border border-white/10 transition flex items-center gap-1.5 cursor-pointer"
+          title="Download martini.html for hosting">
+          <svg class="w-4 h-4 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="hidden sm:inline">Download</span>
+          <span class="font-mono text-xs text-amberwarm-400">.html</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Semantic Recipe Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+    <article itemscope itemtype="https://schema.org/Recipe">
+
+      <!-- Hero Header & Primary CTA -->
+      <section class="glass-card rounded-3xl p-6 sm:p-10 mb-8 shadow-2xl relative overflow-hidden">
+        <!-- Subtle ambient glow -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amberwarm-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 relative z-10">
+          <div class="max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-wider bg-amberwarm-500/15 text-amberwarm-400 border border-amberwarm-500/30">
+                5:1 Classic Ratio
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/5 text-stone-300 border border-white/10">
+                Stirred • Crystal Clear
+              </span>
+              <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                Gluten-Free • Dairy-Free • Zero Coconut
+              </span>
+            </div>
+
+            <h1 itemprop="name" class="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4 leading-tight">
+              Classic Dry Gin Martini
+            </h1>
+
+            <p itemprop="description" class="text-base sm:text-lg text-stone-300 leading-relaxed">
+              An elevated neighborhood wine-bar standard: juniper-forward London Dry gin balanced by fresh, floral dry vermouth and a single dash of orange bitters, stirred until silky and Arctic-cold.
+            </p>
+          </div>
+
+          <!-- Primary Action: Launch Full-Screen Guided Cooking Mode -->
+          <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <button
+              type="button"
+              onclick="startCookingMode(0)"
+              class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-amberwarm-500 hover:bg-amberwarm-400 active:scale-[0.99] text-charcoal-950 font-bold text-base sm:text-lg shadow-lg shadow-amberwarm-500/20 transition flex items-center justify-center gap-3 cursor-pointer">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              <span>Start Cooking Mode</span>
+            </button>
+            <p class="text-xs text-stone-400 text-center font-mono">
+              Hands-free large-type view • 5 steps
+            </p>
+          </div>
+        </div>
+
+        <!-- Metadata Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-white/10">
+          <div>
+            <span class="block text-xs font-mono uppercase tracking-wider text-stone-400 mb-1">Prep & Stir Time</span>
+            <span class="text-lg sm:text-xl font-semibold text-white font-mono">3 mins</span>
+          </div>
+          <div>
+            <span class="block text-xs font-mono uppercase tracking-wider text-stone-400 mb-1">Glassware</span>
+            <span class="text-lg sm:text-xl font-semibold text-white">Nick & Nora (5.5 oz)</span>
+          </div>
+          <div>
+            <span class="block text-xs font-mono uppercase tracking-wider text-stone-400 mb-1">Target Dilution</span>
+            <span class="text-lg sm:text-xl font-semibold text-amberwarm-400 font-mono">~20% (0.6 oz H₂O)</span>
+          </div>
+          <div>
+            <span class="block text-xs font-mono uppercase tracking-wider text-stone-400 mb-1">Current Yield</span>
+            <span id="yield-display" class="text-lg sm:text-xl font-semibold text-white font-mono">1 Cocktail</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Kitchen Layout: Ingredients & Technique/Steps -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- Left Column: Scalable & Checkable Ingredients (5 cols) -->
+        <section class="lg:col-span-5 space-y-6">
+          <div class="glass-card rounded-3xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Ingredients</h2>
+
+              <!-- Serving Scaler Controls -->
+              <div class="inline-flex rounded-xl bg-charcoal-950 p-1 border border-white/10" role="group" aria-label="Scale recipe servings">
+                <button
+                  type="button"
+                  onclick="setScale(1)"
+                  id="scale-btn-1"
+                  class="scale-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-semibold transition bg-amberwarm-500 text-charcoal-950 cursor-pointer">
+                  1x
+                </button>
+                <button
+                  type="button"
+                  onclick="setScale(2)"
+                  id="scale-btn-2"
+                  class="scale-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-semibold text-stone-300 hover:text-white transition cursor-pointer">
+                  2x
+                </button>
+                <button
+                  type="button"
+                  onclick="setScale(4)"
+                  id="scale-btn-4"
+                  class="scale-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-semibold text-stone-300 hover:text-white transition cursor-pointer">
+                  4x
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Ingredient Checklist -->
+            <ul id="ingredient-list" class="space-y-3">
+              <!-- Populated & updated dynamically by JS -->
+            </ul>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-stone-400">
+              <span>Tap items to check off during prep</span>
+              <button type="button" onclick="resetChecklist()" class="text-amberwarm-400 hover:underline font-medium cursor-pointer">
+                Reset checks
+              </button>
+            </div>
+          </div>
+
+          <!-- Bartender Technique Notes ("The Why") -->
+          <aside class="glass-card rounded-3xl p-6 sm:p-7 border-l-4 border-l-amberwarm-500">
+            <div class="flex items-center gap-2 text-amberwarm-400 font-mono text-xs uppercase tracking-wider font-semibold mb-3">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="16" x2="12" y2="12" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+              </svg>
+              <span>Technique Notes • The Why</span>
+            </div>
+            <ul class="space-y-3.5 text-sm sm:text-base text-stone-300 leading-relaxed">
+              <li>
+                <strong class="text-white font-semibold">Stir, never shake:</strong> Shaking fractures ice into micro-shards, clouding the spirit and aerating the vermouth into a harsh texture. Stirring yields glass-like clarity and a dense, velvety mouthfeel.
+              </li>
+              <li>
+                <strong class="text-white font-semibold">Pre-chill the glass:</strong> A room-temperature glass warms a stirred drink by 6–8°F on contact. Ten minutes in the freezer preserves crispness to the final sip.
+              </li>
+              <li>
+                <strong class="text-white font-semibold">Vermouth freshness:</strong> Vermouth is a fortified wine. Keep an opened bottle refrigerated and use within 3–4 weeks so botanicals stay bright rather than oxidized.
+              </li>
+            </ul>
+          </aside>
+        </section>
+
+        <!-- Right Column: Step-by-Step Method (7 cols) -->
+        <section class="lg:col-span-7">
+          <div class="glass-card rounded-3xl p-6 sm:p-8">
+            <div class="flex items-center justify-between mb-6">
+              <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">Method</h2>
+              <span class="text-xs font-mono text-stone-400">Tap any step to launch full-screen view</span>
+            </div>
+
+            <ol id="steps-list" class="space-y-4">
+              <!-- Populated dynamically from the single source of truth -->
+            </ol>
+          </div>
+        </section>
+
+      </div>
+    </article>
+  </main>
+
+  <!-- FULL-SCREEN GUIDED COOKING MODE OVERLAY (Smart Display / Hands-Free View) -->
+  <div id="cooking-modal" class="fixed inset-0 z-50 bg-charcoal-950 hidden flex-col justify-between p-5 sm:p-10 select-none" role="dialog" aria-modal="true" aria-labelledby="cooking-step-title">
+    <!-- Top Bar: Progress & Exit -->
+    <div class="max-w-4xl w-full mx-auto flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1 rounded-full bg-amberwarm-500/15 border border-amberwarm-500/30 text-amberwarm-400 font-mono text-sm font-semibold">
+          Step <span id="cooking-step-number">1</span> of <span id="cooking-step-total">5</span>
+        </span>
+        <span id="cooking-scale-badge" class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-stone-300 font-mono text-xs sm:text-sm">
+          1x Batch
+        </span>
+      </div>
+
+      <button
+        type="button"
+        onclick="closeCookingMode()"
+        class="px-4 py-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-stone-200 border border-white/10 text-sm font-semibold flex items-center gap-2 cursor-pointer">
+        <span>Exit Cooking Mode</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="max-w-4xl w-full mx-auto mt-4">
+      <div class="w-full h-2 bg-charcoal-800 rounded-full overflow-hidden">
+        <div id="cooking-progress-bar" class="h-full bg-amberwarm-500 transition-all duration-300" style="width: 20%;"></div>
+      </div>
+    </div>
+
+    <!-- Center Focal Instruction Area (Readable from across the bar/kitchen) -->
+    <div class="max-w-4xl w-full mx-auto my-auto py-8 flex flex-col justify-center">
+      <h2 id="cooking-step-title" class="text-2xl sm:text-4xl font-bold text-amberwarm-400 mb-5 tracking-tight">
+        Chill the Glassware
+      </h2>
+      <p id="cooking-step-text" class="text-2xl sm:text-4xl md:text-[42px] font-medium text-white leading-snug tracking-tight">
+        Place a 5.5 oz Nick & Nora glass or small coupe in the freezer for at least 10 minutes prior to mixing, or fill it with ice water while you prepare the drink.
+      </p>
+
+      <!-- Optional Built-in 30-Second Stir Timer (Appears on Step 3) -->
+      <div id="stir-timer-box" class="hidden mt-8 p-5 rounded-2xl bg-charcoal-900 border border-amberwarm-500/30 flex flex-wrap items-center justify-between gap-4 max-w-md">
+        <div>
+          <span class="block text-xs font-mono uppercase tracking-wider text-stone-400">Stirring Timer</span>
+          <span id="timer-display" class="text-3xl font-mono font-bold text-amberwarm-400">00:30</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="timer-toggle-btn"
+            onclick="toggleStirTimer()"
+            class="px-5 py-3 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-400 text-charcoal-950 font-bold text-sm transition cursor-pointer">
+            Start 30s Timer
+          </button>
+          <button
+            type="button"
+            onclick="resetStirTimer()"
+            class="px-3.5 py-3 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-stone-300 text-sm font-medium cursor-pointer">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Large Touch Controls -->
+    <div class="max-w-4xl w-full mx-auto flex items-center justify-between gap-4 pt-4 border-t border-white/10">
+      <button
+        type="button"
+        id="prev-step-btn"
+        onclick="navigateStep(-1)"
+        class="flex-1 sm:flex-initial sm:min-w-[180px] py-4 px-6 rounded-2xl bg-charcoal-800 hover:bg-charcoal-700 disabled:opacity-30 disabled:pointer-events-none text-white font-semibold text-lg flex items-center justify-center gap-2 transition cursor-pointer">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+        <span>Previous</span>
+      </button>
+
+      <span class="hidden md:inline text-xs font-mono text-stone-500">
+        Use ← → arrow keys or swipe to navigate
+      </span>
+
+      <button
+        type="button"
+        id="next-step-btn"
+        onclick="navigateStep(1)"
+        class="flex-1 sm:flex-initial sm:min-w-[200px] py-4 px-6 rounded-2xl bg-amberwarm-500 hover:bg-amberwarm-400 text-charcoal-950 font-bold text-lg flex items-center justify-center gap-2 transition cursor-pointer">
+        <span id="next-step-label">Next Step</span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- HOMEVIEW HANDOFF DIAGNOSTICS & JSON-LD INSPECTOR MODAL -->
+  <div id="diagnostics-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="diagnostics-title">
+    <div class="bg-charcoal-900 border border-white/15 rounded-3xl max-w-3xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between gap-4 bg-charcoal-950">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-amberwarm-400 font-semibold">Smart Display Handoff Inspector</span>
+          <h3 id="diagnostics-title" class="text-xl font-bold text-white">HomeView / Nest Hub Compatibility Check</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeDiagnostics()"
+          class="p-2 rounded-xl bg-charcoal-800 hover:bg-charcoal-700 text-stone-300 cursor-pointer"
+          aria-label="Close diagnostics">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- Checklist of Google HomeView / Smart Display Requirements -->
+        <div>
+          <h4 class="text-sm font-mono uppercase tracking-wider text-stone-400 mb-3">Why Handoffs Sometimes Fail & How This Page Solves Them</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3.5 rounded-2xl bg-charcoal-850 border border-emerald-500/25 flex items-start gap-3">
+              <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+              <div>
+                <p class="font-semibold text-white">Valid Schema.org/Recipe JSON-LD</p>
+                <p class="text-xs text-stone-400 mt-0.5">Embedded directly in <code class="text-amberwarm-400">&lt;head&gt;</code>; no client-side hydration delay that causes crawlers to miss it.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-charcoal-850 border border-emerald-500/25 flex items-start gap-3">
+              <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+              <div>
+                <p class="font-semibold text-white">Explicit HowToStep Objects</p>
+                <p class="text-xs text-stone-400 mt-0.5">Each step has distinct <code class="text-amberwarm-400">name</code> and <code class="text-amberwarm-400">text</code> properties so Smart Displays split screens cleanly.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-charcoal-850 border border-emerald-500/25 flex items-start gap-3">
+              <span class="text-emerald-400 font-bold mt-0.5">✓</span>
+              <div>
+                <p class="font-semibold text-white">Absolute HTTPS Image URL</p>
+                <p class="text-xs text-stone-400 mt-0.5">Google HomeView rejects recipes lacking a valid <code class="text-amberwarm-400">image</code> array with an HTTPS URL.</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-charcoal-850 border border-amberwarm-500/30 flex items-start gap-3">
+              <span class="text-amberwarm-400 font-bold mt-0.5">!</span>
+              <div>
+                <p class="font-semibold text-white">Hosting Requirement (Public HTTPS)</p>
+                <p class="text-xs text-stone-400 mt-0.5">To hand off from Chrome/Google App to a Nest Hub, host this file on a public HTTPS URL (e.g., GitHub Pages, Netlify, or Cloud Run) rather than <code class="text-stone-300">file://</code> or <code class="text-stone-300">localhost</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live JSON-LD Payload Viewer -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-sm font-mono uppercase tracking-wider text-stone-400">Live Embedded JSON-LD Payload</h4>
+            <button
+              type="button"
+              onclick="copyJsonLd()"
+              class="px-3 py-1 rounded-lg bg-charcoal-800 hover:bg-charcoal-700 text-xs font-mono text-amberwarm-400 border border-white/10 cursor-pointer">
+              Copy JSON-LD
+            </button>
+          </div>
+          <pre id="json-ld-preview" class="p-4 rounded-2xl bg-charcoal-950 border border-white/10 text-xs font-mono text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 border-t border-white/10 bg-charcoal-950 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs text-stone-400">Tip: Test any public URL with Google's Rich Results Test tool.</span>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="downloadHtmlFile()"
+            class="px-4 py-2 rounded-xl bg-amberwarm-500 hover:bg-amberwarm-400 text-charcoal-950 font-semibold text-sm cursor-pointer">
+            Download martini.html
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    /**
+     * Structured Recipe State (Single Source of Truth for UI Scaling & Cooking Mode)
+     */
+    const recipeData = {
+      baseYield: 1,
+      ingredients: [
+        { id: 'gin', amount: 2.5, unit: 'oz', name: 'London Dry Gin', note: 'chilled or room temp' },
+        { id: 'vermouth', amount: 0.5, unit: 'oz', name: 'Dry French Vermouth', note: 'freshly opened, refrigerated' },
+        { id: 'bitters', amount: 1, unit: 'dash', pluralUnit: 'dashes', name: 'Orange Bitters', note: 'Regans’ or Angostura Orange' },
+        { id: 'garnish', amount: 1, unit: 'strip', pluralUnit: 'strips', name: 'Fresh Lemon Peel', note: 'or 1 Castelvetrano olive per drink' },
+        { id: 'ice', amount: 1.5, unit: 'cups', name: 'Dense Cracked Ice Cubes', note: 'for stirring glass' }
+      ],
+      steps: [
+        {
+          name: 'Chill the Glassware',
+          getText: (scale) =>
+            `Place ${scale === 1 ? 'a 5.5 oz Nick & Nora glass or small coupe' : `${scale} Nick & Nora glasses or coupes`} in the freezer for at least 10 minutes prior to mixing, or fill with ice water while you prepare.`
+        },
+        {
+          name: 'Combine Spirits in Mixing Glass',
+          getText: (scale) => {
+            const ginAmt = formatNumber(2.5 * scale);
+            const vermouthAmt = formatNumber(0.5 * scale);
+            const bittersAmt = 1 * scale;
+            const dashWord = bittersAmt === 1 ? 'dash' : 'dashes';
+            return `Add ${bittersAmt} ${dashWord} of orange bitters, ${vermouthAmt} oz dry vermouth, and ${ginAmt} oz London Dry gin into a heavy-bottomed mixing glass.`;
+          }
+        },
+        {
+          name: 'Add Ice and Stir Smoothly',
+          hasTimer: true,
+          getText: () =>
+            `Fill the mixing glass two-thirds full with large, dense ice cubes. Using a barspoon pressed against the inner glass wall, stir smoothly and continuously for 25 to 30 seconds until frosty and dilution reaches ~20%.`
+        },
+        {
+          name: 'Strain into Chilled Glass',
+          getText: (scale) =>
+            `Discard any ice water from your serving ${scale === 1 ? 'glass' : 'glasses'}. Place a Julep or Hawthorne strainer over the mixing glass and pour smoothly into the chilled Nick & Nora ${scale === 1 ? 'glass' : 'glasses'}.`
+        },
+        {
+          name: 'Express Oils and Garnish',
+          getText: (scale) =>
+            `Hold ${scale === 1 ? 'a fresh strip' : `${scale} fresh strips`} of lemon peel skin-side down over the cocktail and pinch firmly to express aromatic citrus oils across the surface. Wipe the rim lightly, twist, and drop in—or garnish with a Castelvetrano olive.`
+        }
+      ]
+    };
+
+    let currentScale = 1;
+    let checkedIngredients = new Set();
+    let currentStepIndex = 0;
+    let timerSeconds = 30;
+    let timerInterval = null;
+
+    /**
+     * Format clean decimals (e.g., 2.5, 5, 7.5, 10)
+     */
+    function formatNumber(num) {
+      return Number.isInteger(num) ? num.toString() : num.toFixed(1).replace(/\.0$/, '');
+    }
+
+    /**
+     * Render Ingredients List based on currentScale and checked state
+     */
+    function renderIngredients() {
+      const listEl = document.getElementById('ingredient-list');
+      listEl.innerHTML = '';
+
+      recipeData.ingredients.forEach((item) => {
+        const scaledAmt = item.amount * currentScale;
+        const unitLabel = scaledAmt > 1 && item.pluralUnit ? item.pluralUnit : item.unit;
+        const isChecked = checkedIngredients.has(item.id);
+
+        const li = document.createElement('li');
+        li.className = `p-3.5 rounded-2xl bg-charcoal-950/70 hover:bg-charcoal-800/80 border border-white/5 transition flex items-start gap-3.5 cursor-pointer select-none`;
+        li.onclick = () => toggleIngredient(item.id);
+
+        li.innerHTML = `
+          <span class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center shrink-0 transition ${
+            isChecked
+              ? 'bg-amberwarm-500 border-amberwarm-500 text-charcoal-950'
+              : 'border-stone-600 bg-charcoal-900'
+          }">
+            ${isChecked ? '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : ''}
+          </span>
+          <div class="flex-1 ${isChecked ? 'ingredient-checked' : ''}">
+            <div class="flex flex-wrap items-baseline gap-x-2">
+              <span class="font-mono font-semibold text-amberwarm-400 text-base">${formatNumber(scaledAmt)} ${unitLabel}</span>
+              <span class="font-medium text-white text-base">${item.name}</span>
+            </div>
+            ${item.note ? `<p class="text-xs text-stone-400 mt-0.5">${item.note}</p>` : ''}
+          </div>
+        `;
+        listEl.appendChild(li);
+      });
+
+      // Update yield badge
+      const yieldText = currentScale === 1 ? '1 Cocktail' : `${currentScale} Cocktails`;
+      document.getElementById('yield-display').textContent = yieldText;
+      document.getElementById('cooking-scale-badge').textContent = `${currentScale}x Batch (${yieldText})`;
+    }
+
+    /**
+     * Render Steps List on Main Page
+     */
+    function renderSteps() {
+      const stepsEl = document.getElementById('steps-list');
+      stepsEl.innerHTML = '';
+
+      recipeData.steps.forEach((step, idx) => {
+        const li = document.createElement('li');
+        li.className = 'group p-5 rounded-2xl bg-charcoal-950/60 hover:bg-charcoal-800/70 border border-white/5 hover:border-amberwarm-500/30 transition cursor-pointer';
+        li.onclick = () => startCookingMode(idx);
+
+        li.innerHTML = `
+          <div class="flex items-start gap-4">
+            <span class="w-8 h-8 rounded-xl bg-amberwarm-500/15 border border-amberwarm-500/30 text-amberwarm-400 font-mono font-bold text-sm flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-amberwarm-500 group-hover:text-charcoal-950 transition">
+              ${idx + 1}
+            </span>
+            <div class="flex-1">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <h3 class="text-base sm:text-lg font-bold text-white group-hover:text-amberwarm-400 transition">
+                  ${step.name}
+                </h3>
+                <span class="text-xs font-mono text-stone-500 group-hover:text-amberwarm-400 transition">
+                  Focus →
+                </span>
+              </div>
+              <p class="text-sm sm:text-base text-stone-300 leading-relaxed">
+                ${step.getText(currentScale)}
+              </p>
+            </div>
+          </div>
+        `;
+        stepsEl.appendChild(li);
+      });
+    }
+
+    /**
+     * Toggle ingredient strikethrough
+     */
+    function toggleIngredient(id) {
+      if (checkedIngredients.has(id)) {
+        checkedIngredients.delete(id);
+      } else {
+        checkedIngredients.add(id);
+      }
+      renderIngredients();
+    }
+
+    function resetChecklist() {
+      checkedIngredients.clear();
+      renderIngredients();
+      showToast('Ingredient checklist cleared');
+    }
+
+    /**
+     * Scale recipe measurements (1x, 2x, 4x)
+     */
+    function setScale(scale) {
+      currentScale = scale;
+      document.querySelectorAll('.scale-btn').forEach((btn) => {
+        btn.classList.remove('bg-amberwarm-500', 'text-charcoal-950');
+        btn.classList.add('text-stone-300');
+      });
+      const activeBtn = document.getElementById(`scale-btn-${scale}`);
+      activeBtn.classList.add('bg-amberwarm-500', 'text-charcoal-950');
+      activeBtn.classList.remove('text-stone-300');
+
+      renderIngredients();
+      renderSteps();
+      if (!document.getElementById('cooking-modal').classList.contains('hidden')) {
+        updateCookingModalView();
+      }
+    }
+
+    /**
+     * Full-Screen Guided Cooking Mode Controls
+     */
+    function startCookingMode(stepIdx = 0) {
+      currentStepIndex = stepIdx;
+      const modal = document.getElementById('cooking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      updateCookingModalView();
+    }
+
+    function closeCookingMode() {
+      const modal = document.getElementById('cooking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+      pauseStirTimer();
+    }
+
+    function navigateStep(delta) {
+      const nextIdx = currentStepIndex + delta;
+      if (nextIdx >= 0 && nextIdx < recipeData.steps.length) {
+        currentStepIndex = nextIdx;
+        updateCookingModalView();
+      } else if (nextIdx >= recipeData.steps.length) {
+        closeCookingMode();
+        showToast('Martini complete — cheers!');
+      }
+    }
+
+    function updateCookingModalView() {
+      const total = recipeData.steps.length;
+      const step = recipeData.steps[currentStepIndex];
+
+      document.getElementById('cooking-step-number').textContent = currentStepIndex + 1;
+      document.getElementById('cooking-step-total').textContent = total;
+      document.getElementById('cooking-step-title').textContent = step.name;
+      document.getElementById('cooking-step-text').textContent = step.getText(currentScale);
+
+      // Update progress bar
+      const pct = ((currentStepIndex + 1) / total) * 100;
+      document.getElementById('cooking-progress-bar').style.width = `${pct}%`;
+
+      // Update buttons
+      document.getElementById('prev-step-btn').disabled = currentStepIndex === 0;
+      document.getElementById('next-step-label').textContent =
+        currentStepIndex === total - 1 ? 'Finish & Serve' : 'Next Step';
+
+      // Show built-in 30s stir timer only on Stirring step
+      const timerBox = document.getElementById('stir-timer-box');
+      if (step.hasTimer) {
+        timerBox.classList.remove('hidden');
+      } else {
+        timerBox.classList.add('hidden');
+        pauseStirTimer();
+      }
+    }
+
+    /**
+     * Built-in 30-Second Stirring Timer inside Cooking Mode
+     */
+    function toggleStirTimer() {
+      if (timerInterval) {
+        pauseStirTimer();
+      } else {
+        document.getElementById('timer-toggle-btn').textContent = 'Pause';
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          updateTimerDisplay();
+          if (timerSeconds <= 0) {
+            pauseStirTimer();
+            timerSeconds = 30;
+            updateTimerDisplay();
+            showToast('30 seconds complete — ready to strain!');
+          }
+        }, 1000);
+      }
+    }
+
+    function pauseStirTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      const btn = document.getElementById('timer-toggle-btn');
+      if (btn) btn.textContent = 'Start 30s Timer';
+    }
+
+    function resetStirTimer() {
+      pauseStirTimer();
+      timerSeconds = 30;
+      updateTimerDisplay();
+    }
+
+    function updateTimerDisplay() {
+      const secs = String(timerSeconds).padStart(2, '0');
+      document.getElementById('timer-display').textContent = `00:${secs}`;
+    }
+
+    /**
+     * HomeView Diagnostics Modal & JSON-LD Inspector
+     */
+    function openDiagnostics() {
+      const rawJson = document.getElementById('recipe-schema').textContent.trim();
+      try {
+        const parsed = JSON.parse(rawJson);
+        document.getElementById('json-ld-preview').textContent = JSON.stringify(parsed, null, 2);
+      } catch (e) {
+        document.getElementById('json-ld-preview').textContent = rawJson;
+      }
+      const modal = document.getElementById('diagnostics-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDiagnostics() {
+      const modal = document.getElementById('diagnostics-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * Clipboard & Standalone HTML File Export Utilities
+     */
+    function copyTextFallback(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('Unable to copy automatically — please download .html');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function copyJsonLd() {
+      const rawJson = document.getElementById('recipe-schema').textContent.trim();
+      copyTextFallback(rawJson, 'Schema.org JSON-LD copied to clipboard');
+    }
+
+    function getCleanStandaloneHtml() {
+      return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+    }
+
+    function copyFullHtml() {
+      copyTextFallback(getCleanStandaloneHtml(), 'Complete standalone HTML copied to clipboard');
+    }
+
+    function downloadHtmlFile() {
+      const htmlContent = getCleanStandaloneHtml();
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'martini.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Downloaded martini.html');
+    }
+
+    /**
+     * Non-blocking Toast Feedback
+     */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2800);
+    }
+
+    /**
+     * Keyboard & Touch Swipe Support for Cooking Mode
+     */
+    document.addEventListener('keydown', (e) => {
+      const cookingOpen = !document.getElementById('cooking-modal').classList.contains('hidden');
+      const diagOpen = !document.getElementById('diagnostics-modal').classList.contains('hidden');
+
+      if (e.key === 'Escape') {
+        if (cookingOpen) closeCookingMode();
+        if (diagOpen) closeDiagnostics();
+      } else if (cookingOpen) {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+          e.preventDefault();
+          navigateStep(1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          navigateStep(-1);
+        }
+      }
+    });
+
+    let touchStartX = 0;
+    const cookingModalEl = document.getElementById('cooking-modal');
+    cookingModalEl.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    cookingModalEl.addEventListener('touchend', (e) => {
+      const touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        navigateStep(diff > 0 ? 1 : -1);
+      }
+    }, { passive: true });
+
+    // Initialize Page
+    renderIngredients();
+    renderSteps();
+  </script>
+</body>
+</html>
